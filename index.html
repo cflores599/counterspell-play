@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0a14" />
+    <title>Counterspell — a duel of deflected magic</title>
+    <script type="module" crossorigin src="./assets/index-DoTLhYTH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CmTteHOR.css">
+  </head>
+  <body>
+    <main class="stage">
+      <canvas id="game" class="stage__canvas" aria-label="Counterspell game view"></canvas>
+
+      <div id="loading" class="overlay overlay--loading">
+        <p class="loading__text">Gathering mana…</p>
+      </div>
+
+      <section id="title" class="overlay overlay--title" hidden>
+        <header class="title__head">
+          <p class="title__kicker">A duel of deflected magic</p>
+          <h1 class="title__name">COUNTERSPELL</h1>
+        </header>
+
+        <ul class="rules">
+          <li class="rule rule--bolt">
+            <svg class="rule__glyph" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="15" />
+              <circle class="rule__glyph-fill" cx="24" cy="24" r="5" />
+            </svg>
+            <h2 class="rule__name">Bolts <kbd class="key">J</kbd> Ward</h2>
+            <p class="rule__text">Bolts, heavy orbs and quick darts share one answer. Tap as each lands to send it back. Holding only shields, and burns mana.</p>
+          </li>
+          <li class="rule rule--lance">
+            <svg class="rule__glyph" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M6 24 L30 24" />
+              <path d="M26 12 L42 24 L26 36" />
+            </svg>
+            <h2 class="rule__name">Thrust <kbd class="key">K</kbd> Sever</h2>
+            <p class="rule__text">Red sigil, staff drawn back, a spear of light taking shape. Cut it as it fires to catch the lance and hurl it home.</p>
+          </li>
+          <li class="rule rule--wave">
+            <svg class="rule__glyph" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M9 24 L24 11 L39 24" />
+              <path d="M9 37 L24 24 L39 37" />
+            </svg>
+            <h2 class="rule__name">Sweep <kbd class="key">L</kbd> Ground</h2>
+            <p class="rule__text">The same red sigil, but the staff goes up and fire pools on the floor. Slam it into the earth as it reaches you.</p>
+          </li>
+        </ul>
+
+        <p class="title__law">
+          Thrust and sweep wear <strong>the same sigil</strong>: read the body, not the mark. Mana is your fuel
+          <em>and</em> your armour; only perfect deflects restore it. Your rival guards your casts in neutral: shatter
+          that ward with the <strong>charged ray</strong>, or strike during a recovery. Burning circles on the floor
+          cannot be deflected, only left behind. Drain your rival's mana to break them, then <strong>execute</strong>.
+        </p>
+
+        <dl class="controls">
+          <div class="controls__item"><dt><kbd class="key">A</kbd><kbd class="key">D</kbd></dt><dd>Move</dd></div>
+          <div class="controls__item"><dt><kbd class="key">W</kbd></dt><dd>Jump ×2</dd></div>
+          <div class="controls__item"><dt><kbd class="key key--wide">Space</kbd></dt><dd>Blink</dd></div>
+          <div class="controls__item"><dt><kbd class="key">I</kbd></dt><dd>Cast ×3</dd></div>
+          <div class="controls__item"><dt><span class="controls__mod">Hold</span><kbd class="key">I</kbd></dt><dd>Ray</dd></div>
+          <div class="controls__item"><dt><span class="controls__mod">Air</span><kbd class="key">I</kbd></dt><dd>Aimed cast</dd></div>
+          <div class="controls__item"><dt><span class="controls__mod">Air</span><kbd class="key">L</kbd></dt><dd>Plunge</dd></div>
+          <div class="controls__item"><dt><kbd class="key">E</kbd></dt><dd>Phial</dd></div>
+          <div class="controls__item"><dt><kbd class="key">F</kbd></dt><dd>Execute</dd></div>
+          <div class="controls__item"><dt><kbd class="key">M</kbd></dt><dd>Mute</dd></div>
+          <div class="controls__item"><dt><kbd class="key key--wide">Esc</kbd></dt><dd>Pause</dd></div>
+        </dl>
+
+        <div id="roster" class="roster" role="radiogroup" aria-label="Opponent"></div>
+
+        <button id="btn-start" class="button button--primary" type="button">Begin the duel <kbd class="key key--wide">Enter</kbd></button>
+        <p class="title__alt">Also: arrows to move and jump, Z / X / C to deflect, V to cast, Shift to blink. Gamepads are supported.</p>
+      </section>
+
+      <section id="pause" class="overlay overlay--pause" hidden>
+        <h2 class="overlay__heading">Paused</h2>
+        <div class="overlay__actions">
+          <button id="btn-resume" class="button button--primary" type="button">Resume <kbd class="key key--wide">Esc</kbd></button>
+          <button id="btn-restart" class="button" type="button">Restart duel <kbd class="key">R</kbd></button>
+        </div>
+      </section>
+
+      <section id="end" class="overlay overlay--end" hidden>
+        <dl id="end-stats" class="stats"></dl>
+        <div class="overlay__actions">
+          <button id="btn-next" class="button button--primary" type="button" hidden>
+            <span id="next-label">Next duel</span> <kbd class="key key--wide">Enter</kbd>
+          </button>
+          <button id="btn-again" class="button button--primary" type="button">Duel again <kbd id="again-key" class="key key--wide">Enter</kbd></button>
+          <button id="btn-title" class="button" type="button">Opponents</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
